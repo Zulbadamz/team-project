@@ -1,6 +1,7 @@
 
 import { createContext, useState } from "react";
-import { productsArray , getProductData } from "./ProductStore";
+//import { productsArray , getProductData } from "./ProductStore";
+import { getProductData } from "./ProductStore";
 
 export const CartContext = createContext({
     items: [],
@@ -64,8 +65,8 @@ function addOneToCart(id) {
 function removeOneFromCart(id) {
 
     const quantity = getProductQuantity(id);
-
-    if(quantity == 1) {
+// changed from this:  if(quantity == 1) {
+    if(quantity === 1) {
         deleteFromCart(id);
     } else {
         setCartProducts(
@@ -95,7 +96,8 @@ function deleteFromCart(id) {
     setCartProducts(
         cartProducts =>
         cartProducts.filter(currentProduct => {
-            return currentProduct.id != id;
+            return currentProduct.id !== id;
+            //return currentProduct.id != id;
         })
 
     )
@@ -105,12 +107,13 @@ function deleteFromCart(id) {
 
 function getTotalCost() {
     let totalCost = 0;
-    cartProducts.map((cartItem) => {
-    const productData = getProductData(cartItem.id);
-    totalCost+= (productData.price * cartItem.quantity);
-    }); 
+
+    cartProducts.forEach((cartItem) => {
+        const productData = getProductData(cartItem.id);
+        totalCost += productData.price * cartItem.quantity;
+    });
+
     return totalCost;
-    
 }
 
     const contextValue = {

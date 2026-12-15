@@ -24,7 +24,7 @@ function ProductCard(props) { //props.product is the product we are selling
                         </Col>
                          
                     </Form>
-                    <Button variant = "danger" onClick={() => cart.deleteFromCart(product.id)} className="my-2">removeOneFromCart</Button>
+                    <Button variant = "danger" onClick={() => cart.deleteFromCart(product.id)} className="my-2">Remove from Cart</Button>
                 </>
                 :
                 <Button variant="primary" onClick={() => cart.addOneToCart(product.id)}> Add To Cart</Button>

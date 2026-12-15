@@ -79,8 +79,9 @@ function Store() {
 
 
         <Row xs={1} md={3} className="g-4">
-          {productsArray.map((product, idx) => (
-            <Col key={idx} align="center">
+
+          {productsArray.map((product) => (
+            <Col key={product.id} align="center">
               <Productcard product={product} />
             </Col>
           ))}

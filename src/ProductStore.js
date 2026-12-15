@@ -85,7 +85,8 @@ const productsArray = [
 
     {
         id: "price_1RlQ0FEygEOJAlLzCHut0Ct9",
-        title: "Tourist Womens Meduim t-shirts",
+        title: "Tourist Womens Medium t-shirts",
+        //title: "Tourist Womens Meduim t-shirts",
         price: 25.00
 
 
@@ -119,8 +120,8 @@ function getProductData(id) {
     let productData = productsArray.find(product => product.id === id);
     
     if (productData === undefined) {
-
-        console.log("Product data does exist for ID: " + id);
+          console.log("Product data does not exist for ID: " + id);
+        //console.log("Product data does exist for ID: " + id);
         return undefined;
     }
     return productData;
